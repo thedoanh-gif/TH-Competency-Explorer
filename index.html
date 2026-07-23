@@ -1,8 +1,52 @@
 <!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TH Competency Explorer</title><link rel="stylesheet" href="css/app.css"></head><body>
 <header class="app-header"><button id="brandHome" class="brand"><span class="brand-mark">TH</span><span><strong>Competency Explorer</strong><small>Khung năng lực theo vị trí</small></span></button><label class="search"><span>⌕</span><input id="globalSearch" placeholder="Tìm vị trí hoặc kỹ năng..."></label></header>
 <main>
-<section id="homeView" class="home page"><div class="hero"><div><div class="eyebrow">TH COMPETENCY EXPLORER</div><h1>Khám phá Khung năng lực theo vị trí</h1><p>Chọn phòng ban để xem các vị trí, kỹ năng và hành vi năng lực tương ứng.</p></div><div class="stats"><div><b id="statDepartment"></b><span>Phòng ban</span></div><div><b id="statPosition"></b><span>Vị trí</span></div><div><b id="statSkill"></b><span>Kỹ năng</span></div><div><b id="statBehavior"></b><span>Hành vi</span></div></div></div><div class="section-head"><h2>Chọn Phòng ban</h2><p>Chọn một thẻ để mở Explorer.</p></div><div id="departmentCards" class="department-grid"></div><section id="recentSection" class="hidden"><div class="section-head"><h2>Xem gần đây</h2></div><div id="recentList" class="recent-grid"></div></section></section>
-<section id="explorerView" class="explorer hidden"><aside class="sidebar"><button id="backHome" class="back">← Quay lại chọn Phòng ban</button><div class="dep-summary"><div class="dep-icon">▦</div><div><small>PHÒNG BAN</small><h2 id="selectedDepartmentName"></h2><span id="selectedDepartmentMeta"></span></div></div><div class="field"><label>Bộ phận</label><select id="subDepartmentSelect"></select></div><div class="positions"><div class="positions-head"><span>Vị trí</span><b id="positionCount"></b></div><label class="search compact"><span>⌕</span><input id="positionSearch" placeholder="Tìm vị trí..."></label><div id="positionList" class="position-list"></div></div><footer>V<span id="appVersion"></span><span id="dataUpdated"></span></footer></aside>
+<section id="homeView" class="home-view">
+      <section class="home-hero">
+        <div class="home-hero-overlay"></div>
+        <div class="home-hero-content">
+          <div class="roles-kicker">TH COMPETENCY EXPLORER</div>
+          <h1>Khám phá Khung năng lực theo Phòng ban</h1>
+          <p>Chọn một Phòng ban, xem toàn bộ các vị trí tương ứng và mở hồ sơ năng lực chi tiết.</p>
+        </div>
+      </section>
+
+      <div class="home-content">
+        <section id="recentSection" class="recent-section hidden">
+          <div class="section-heading">
+            <h2>Đã xem gần đây</h2>
+          </div>
+          <div id="recentList" class="recent-grid"></div>
+        </section>
+
+        <section class="department-section">
+          <div class="section-heading">
+            <h2>Danh mục Phòng ban</h2>
+          </div>
+          <div id="departmentCards" class="department-grid"></div>
+        </section>
+
+        <section id="departmentPositionsSection" class="department-positions-section hidden">
+          <div class="department-positions-head">
+            <div>
+              <div class="roles-kicker">CÁC VỊ TRÍ</div>
+              <h2 id="departmentPositionsTitle"></h2>
+              <p id="departmentPositionsMeta"></p>
+            </div>
+          </div>
+          <div id="departmentPositionPills" class="position-pill-cloud"></div>
+        </section>
+
+        <div class="home-summary" aria-label="Thống kê dữ liệu">
+          <span><strong id="statDepartment"></strong> phòng ban</span>
+          <span><strong id="statPosition"></strong> vị trí</span>
+          <span><strong id="statSkill"></strong> kỹ năng</span>
+          <span class="visually-hidden"><strong id="statBehavior"></strong> hành vi</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="explorerView" class="explorer hidden"><aside class="sidebar"><button id="backHome" class="back">← Quay lại chọn Phòng ban</button><div class="dep-summary"><div class="dep-icon">▦</div><div><small>PHÒNG BAN</small><h2 id="selectedDepartmentName"></h2><span id="selectedDepartmentMeta"></span></div></div><div class="field"><label>Bộ phận</label><select id="subDepartmentSelect"></select></div><div class="positions"><div class="positions-head"><span>Vị trí</span><b id="positionCount"></b></div><label class="search compact"><span>⌕</span><input id="positionSearch" placeholder="Tìm vị trí..."></label><div id="positionList" class="position-list"></div></div><footer>V<span id="appVersion"></span><span id="dataUpdated"></span></footer></aside>
 <section class="content"><div id="breadcrumbs" class="breadcrumbs"></div><div class="position-detail"><div class="role-head"><div><div id="roleGrade" class="eyebrow"></div><h1 id="roleName"></h1><div id="roleCode" class="role-code"></div><p id="roleSummary"></p></div></div><div class="facts"><div><span>Phòng ban</span><strong id="factDepartment"></strong></div><div><span>Bộ phận</span><strong id="factSubDepartment"></strong></div><div><span>Số kỹ năng</span><strong id="factSkillCount"></strong></div><div><span>Mức yêu cầu tổng hợp</span><strong id="factDemand"></strong></div></div><div class="competency"><aside class="skill-nav"><div class="skill-nav-head"><strong>Danh sách kỹ năng</strong><span id="skillTotalBadge"></span></div><label class="search compact skill-search"><span>⌕</span><input id="skillSearch" placeholder="Tìm kỹ năng..."></label><div id="skillGroups"></div></aside><article id="skillDetail" class="skill-detail"></article></div></div></section></section>
 <section id="searchView" class="search-page hidden"><button id="searchBackHome" class="back">← Quay lại Trang chủ</button><div id="searchResults"></div></section>
 </main><script src="js/data.js"></script><script src="js/app.js"></script></body></html>
