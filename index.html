@@ -1,47 +1,71 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TH Competency Explorer</title><link rel="stylesheet" href="css/app.css?v=3.2"></head><body>
-<header class="app-header"><button id="brandHome" class="brand"><span class="brand-mark">TH</span><span><strong>Competency Explorer</strong><small>Khung năng lực theo vị trí</small></span></button><label class="search"><span>⌕</span><input id="globalSearch" placeholder="Tìm vị trí hoặc kỹ năng..."></label></header>
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TH Competency Explorer</title><link rel="stylesheet" href="css/app.css?v=3.6.6"></head><body>
+<header class="app-header"><button id="brandHome" class="brand"><span class="brand-mark"><img src="assets/th-logo.png" alt="TH"></span><span><strong>Competency Explorer</strong><small>Khung năng lực theo vị trí</small></span></button><label class="search"><span>⌕</span><input id="globalSearch" placeholder="Tìm vị trí hoặc kỹ năng..."></label></header>
 <main>
 <section id="homeView" class="home-view">
-      <section class="home-hero">
-        <div class="home-hero-overlay"></div>
-        <div class="home-hero-content">
-          <div class="roles-kicker">TH COMPETENCY EXPLORER</div>
-          <h1>Khám phá Khung năng lực theo Phòng ban</h1>
-          <p>Chọn một Phòng ban, xem toàn bộ các vị trí tương ứng và mở hồ sơ năng lực chi tiết.</p>
+      <section class="landing-intro" aria-labelledby="landingTitle">
+        <div class="landing-logo" aria-label="TH"><img src="assets/th-logo.png" alt="TH"></div>
+        <div class="landing-copy">
+          <h1 id="landingTitle">Khám phá<br>Khung năng lực vị trí</h1>
+          <p>Tìm hiểu năng lực yêu cầu cho từng vị trí công việc<br>và phát triển sự nghiệp cùng <strong>TH</strong></p>
         </div>
+
+        <div class="landing-stats" aria-label="Tổng quan dữ liệu">
+          <button class="landing-stat reveal-item" type="button" data-scroll-departments>
+            <span class="landing-stat-icon stat-blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M2.8 20v-1.3A5.2 5.2 0 0 1 8 13.5a5.2 5.2 0 0 1 5.2 5.2V20M14 14.7h2.5a4.7 4.7 0 0 1 4.7 4.7V20"/></svg>
+            </span>
+            <strong>10</strong><span>Phòng ban</span>
+          </button>
+          <button class="landing-stat reveal-item" type="button" data-scroll-departments>
+            <span class="landing-stat-icon stat-gold" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="5" rx="1.2"/><path d="M12 7.5v4M5 11.5h14M5 11.5v3.5M12 11.5V15M19 11.5V15"/><rect x="2" y="15" width="6" height="5.5" rx="1.2"/><rect x="9" y="15" width="6" height="5.5" rx="1.2"/><rect x="16" y="15" width="6" height="5.5" rx="1.2"/></svg>
+            </span>
+            <strong>25+</strong><span>Bộ phận</span>
+          </button>
+          <button class="landing-stat reveal-item" type="button" data-scroll-departments>
+            <span class="landing-stat-icon stat-blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="2.5" y="7" width="19" height="13" rx="2"/><path d="M8.5 7V4.5h7V7M2.5 12h19M9.5 12v2h5v-2"/></svg>
+            </span>
+            <strong>90+</strong><span>Vị trí công việc</span>
+          </button>
+          <button class="landing-stat reveal-item" type="button" data-scroll-departments>
+            <span class="landing-stat-icon stat-gold" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 2.5l2.25 2.3 3.2-.45.85 3.1 2.85 1.5-1.45 2.85 1.45 2.85-2.85 1.5-.85 3.1-3.2-.45L12 21.5l-2.25-2.3-3.2.45-.85-3.1-2.85-1.5L4.3 12.2 2.85 9.35l2.85-1.5.85-3.1 3.2.45L12 2.5Z"/><path d="m8.8 12 2 2 4.4-4.4"/></svg>
+            </span>
+            <strong>100+</strong><span>Kỹ năng</span>
+          </button>
+        </div>
+
+        <button class="landing-scroll-cue" type="button" data-scroll-departments aria-label="Xem danh mục Phòng ban"><span>Chọn Phòng ban</span><b>⌄</b></button>
       </section>
 
       <div class="home-content">
-        <section class="department-section">
-          <div class="section-heading">
-            <h2>Danh mục Phòng ban</h2>
+        <section id="departmentSection" class="department-section reveal-section">
+          <div class="section-heading department-heading">
+            <div><div class="roles-kicker">KHÁM PHÁ THEO CƠ CẤU</div><h2>Danh mục Phòng ban</h2></div>
+            <p>Chọn một Phòng ban để xem các vị trí tương ứng.</p>
           </div>
           <div id="departmentCards" class="department-grid"></div>
         </section>
 
         <section id="departmentPositionsSection" class="department-positions-section hidden">
           <div class="department-positions-head">
-            <div>
-              <div class="roles-kicker">CÁC VỊ TRÍ</div>
-              <h2 id="departmentPositionsTitle"></h2>
-              <p id="departmentPositionsMeta"></p>
-            </div>
+            <div><div class="roles-kicker">CÁC VỊ TRÍ</div><h2 id="departmentPositionsTitle"></h2><p id="departmentPositionsMeta"></p></div>
           </div>
           <div id="departmentPositionPills" class="position-pill-cloud"></div>
         </section>
 
         <section id="recentSection" class="recent-section hidden">
-          <div class="section-heading">
-            <h2>Đã xem gần đây</h2>
-          </div>
+          <div class="section-heading"><h2>Đã xem gần đây</h2></div>
           <div id="recentList" class="recent-grid"></div>
         </section>
 
-        <div class="home-summary" aria-label="Thống kê dữ liệu">
+        <div class="home-summary visually-hidden" aria-hidden="true">
           <span><strong id="statDepartment"></strong> phòng ban</span>
+          <span><strong id="statSubDepartment"></strong> bộ phận</span>
           <span><strong id="statPosition"></strong> vị trí</span>
           <span><strong id="statSkill"></strong> kỹ năng</span>
-          <span class="visually-hidden"><strong id="statBehavior"></strong> hành vi</span>
+          <span><strong id="statBehavior"></strong> hành vi</span>
         </div>
       </div>
     </section>
@@ -49,4 +73,4 @@
     <section id="explorerView" class="explorer hidden"><aside class="sidebar"><button id="backHome" class="back">← Quay lại chọn Phòng ban</button><div class="dep-summary"><div class="dep-icon">▦</div><div><small>PHÒNG BAN</small><h2 id="selectedDepartmentName"></h2><span id="selectedDepartmentMeta"></span></div></div><div class="field"><label>Bộ phận</label><select id="subDepartmentSelect"></select></div><div class="positions"><div class="positions-head"><span>Vị trí</span><b id="positionCount"></b></div><label class="search compact"><span>⌕</span><input id="positionSearch" placeholder="Tìm vị trí..."></label><div id="positionList" class="position-list"></div></div><footer>V<span id="appVersion"></span><span id="dataUpdated"></span></footer></aside>
 <section class="content"><div id="breadcrumbs" class="breadcrumbs"></div><div class="position-detail"><div class="role-head"><div><div id="roleGrade" class="eyebrow"></div><h1 id="roleName"></h1><div id="roleCode" class="role-code"></div><p id="roleSummary"></p></div></div><div class="facts"><div><span>Phòng ban</span><strong id="factDepartment"></strong></div><div><span>Bộ phận</span><strong id="factSubDepartment"></strong></div><div><span>Số kỹ năng</span><strong id="factSkillCount"></strong></div><div><span>Mức yêu cầu tổng hợp</span><strong id="factDemand"></strong></div></div><div class="competency"><aside class="skill-nav"><div class="skill-nav-head"><strong>Danh sách kỹ năng</strong><span id="skillTotalBadge"></span></div><label class="search compact skill-search"><span>⌕</span><input id="skillSearch" placeholder="Tìm kỹ năng..."></label><div id="skillGroups"></div></aside><article id="skillDetail" class="skill-detail"></article></div></div></section></section>
 <section id="searchView" class="search-page hidden"><button id="searchBackHome" class="back">← Quay lại Trang chủ</button><div id="searchResults"></div></section>
-</main><script src="js/data.js?v=3.2"></script><script src="js/app.js?v=3.2"></script></body></html>
+</main><script src="js/data.js?v=3.6.5"></script><script src="js/app.js?v=3.6.6"></script></body></html>
