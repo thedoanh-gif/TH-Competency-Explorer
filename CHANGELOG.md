@@ -1,9 +1,8 @@
 # Changelog
 
-## V3.6.6 — Refined Department Icons
+## V3.6.7 — No Metrics
 
-- Thu nhỏ biểu tượng bên trong box icon để cân đối hơn.
-- Chuẩn hóa 10 icon theo cùng phong cách line icon tối giản.
-- Dùng nét xanh TH kết hợp điểm nhấn Gold.
-- Giữ nguyên kích thước card, badge và dữ liệu.
-- Hover icon scale nhẹ, không lấn ra ngoài box.
+- Tạm loại bỏ bốn ô chỉ số tham khảo khỏi trang chi tiết kỹ năng.
+- Đưa phần Định nghĩa lên ngay dưới tên kỹ năng và cấp độ sao yêu cầu.
+- Tăng không gian đọc mô tả hành vi theo cấp độ.
+- Giữ nguyên dữ liệu, icon, điều hướng và giao diện còn lại của V3.6.6.

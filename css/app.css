@@ -1631,3 +1631,28 @@ body{overflow-x:hidden}
     max-height:27px!important;
   }
 }
+
+
+/* =========================================================
+   V3.6.7 — Skill metrics temporarily removed
+   More reading space for definitions and level behaviors.
+   ========================================================= */
+.skill-scroll-body.no-kpi-layout{
+  padding-top:0!important;
+}
+
+.skill-scroll-body.no-kpi-layout .definition-section{
+  margin-top:0!important;
+  border-top:0!important;
+  padding-top:20px!important;
+}
+
+.skill-scroll-body.no-kpi-layout .levels-section{
+  margin-top:0!important;
+}
+
+@media(min-width:900px){
+  .skill-scroll-body.no-kpi-layout{
+    max-height:calc(100vh - 196px)!important;
+  }
+}

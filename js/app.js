@@ -116,13 +116,7 @@ function renderGroups(a){
      </div>
      <div class="skill-required-stars" aria-label="Cấp độ yêu cầu">${stars(req,s.levelCount||5)}</div>
    </div>
-   <div class="skill-scroll-body">
-     <div class="kpi-grid">
-       ${kpi(pct(s.frequency),"Tần suất trong vai trò")}
-       ${kpi(pct(s.specificity),"Tính đặc thù kỹ năng")}
-       ${kpi(pct(s.growth5y),"Tăng trưởng nhu cầu 5 năm")}
-       ${kpi(pct(s.wagePremium),"Mức cộng thêm thu nhập")}
-     </div>
+   <div class="skill-scroll-body no-kpi-layout">
      <div class="definition-section">
        <h3>Định nghĩa</h3>
        <p>${esc(s.definition||"Chưa có định nghĩa.")}</p>
